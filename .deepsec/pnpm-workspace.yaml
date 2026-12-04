@@ -8,11 +8,30 @@ overrides:
   hono: '>=4.13.5 <5'
   ip-address: '>=10.7.1 <11'
   '@hono/node-server': '>=2.0.5 <3'
-  undici: '>=7.29.1 <8'
-  tar: '>=7.5.21 <8'
+  # GHSA-xjj6-f33q-929c, -4w7w-5xrc-9h26, -2m5v-pch6-74hx, -qrxm-fqhp-jwvm (high).
+  # Unconditional on purpose, as before: it also keeps the undici 8.x that
+  # pi-coding-agent asks for on the patched 7.x line.
+  undici: '7.30.2'
+  # 17 high advisories fixed only in tar 8 (GHSA-7c32-79xj-j3jp needs >=8.0.2).
+  # Forced major is accepted here: deepsec declares tar but its dist never
+  # imports it (it spawns the system tar binary). tar 8 needs Node >=22,
+  # which matches this workspace's engines.
+  'tar@<8.0.5': '8.0.5'
   qs: '>=6.16.0 <7'
-  body-parser: '>=2.3.0 <3'
+  # GHSA-27r3-jxmh-p828 (high).
+  'body-parser@<2.4.0': '2.4.0'
   'brace-expansion@>=3': '>=5.0.12 <6'
   # @vercel/sandbox pins zod exactly 3.24.4 (in Aikido's vulnerable <4.4.0
   # range); forced major is accepted for this scanner-only workspace.
-  zod: '>=4.4.0 <5'
+  # GHSA-mrhx-c7xc-m3w5 (high) needs >=4.6.6.
+  'zod@<4.6.7': '4.6.7'
+  # GHSA-ghv9-86vm-4v8m (critical), GHSA-m6qr-m48x-3xhh (high).
+  'cross-spawn@>=7.0.0 <7.1.2': '7.1.2'
+  # CVE-2026-90711 (critical, Aikido).
+  'proxy-addr@<2.0.8': '2.0.8'
+  # GHSA-22jm-h49p-29qw, -46jr-4wx8-v453, -f897-62hf-6gxq, -6qxp-vccf-f47h (high).
+  # It arrives as an auto-installed peer, which the override alone did not move
+  # off 1.29.0, so package.json also lists 1.32.2 as a direct dependency.
+  '@modelcontextprotocol/sdk@<1.32.2': '1.32.2'
+  # GHSA-37g9-w4hg-h9qr (high).
+  'ws@>=8.0.0 <8.23.1': '8.23.1'
