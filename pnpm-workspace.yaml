@@ -79,6 +79,9 @@ overrides:
   'shell-quote': '>=1.11.0 <2'
   # GHSA-68fv-2mgg-jv7q (high), via postcss in @expo/metro-config.
   'source-map-js@<1.2.4': '1.2.4'
+  # GHSA terser sourcemap sourcesContent leak (moderate), via
+  # metro-minify-terser. Fixed in 5.51.3; keeps the CI prod audit green.
+  'terser@>=5.0.0 <5.51.3': '5.51.3'
   'tar': '>=7.5.13'
   'tmp': '>=0.2.6'
   'undici': '>=6.24.1 <7'
